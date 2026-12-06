@@ -15,7 +15,7 @@ Xboard-Node 的 release：v1.0.2、v1.10–v1.13 是原作者二进制的原样�
 
 Docker 镜像由 `.github/workflows/docker-publish.yml` 在 push 到 master 时构建（amd64 + arm64），按 `latest`、`new` 和短 commit 打标签。
 
-Xboard-Node 的 `go.mod` 仍 replace 到 `github.com/cedar2025/sing-box` 和 `github.com/cedar2025/Xray-core`，这两个版本已被 proxy.golang.org 缓存；若缓存不可用，把 replace 改为 RHCloud1 下同名 fork 的同一 commit 并 `go mod tidy`。
+Xboard-Node 的 `go.mod` 已 replace 到 `github.com/RHCloud1/sing-box` 和 `github.com/RHCloud1/Xray-core`，commit 与原作者 pin 的相同（源码逐文件比对一致）。Go 代码里的模块名 `github.com/cedar2025/xboard-node` 只是包名，不联网下载，不用改。
 
 ## 部署
 
@@ -30,4 +30,14 @@ git merge upstream/master   # 冲突只会出现在上表这几处地址，保�
 git push origin master      # 触发镜像构建
 ```
 
-后台前端更新：在 RHCloud1/xboard-admin-dist 上点 “Sync fork”，再在本仓库执行 `git submodule update --remote public/assets/admin` 并提交。
+不要在 Xboard、Xboard-Node 的 GitHub 页面上点 “Sync fork” 的 “Discard commits”，那会丢掉上表的地址修改；用上面的命令在本地合并。
+
+后台前端（xboard-admin-dist 没有改动，可直接快进）：
+
+```bash
+git clone https://github.com/RHCloud1/xboard-admin-dist && cd xboard-admin-dist
+git remote add upstream https://github.com/cedar2025/xboard-admin-dist
+git fetch upstream && git merge --ff-only upstream/main && git push origin main
+```
+
+再在本仓库执行 `git submodule update --remote public/assets/admin` 并提交。
