@@ -1,5 +1,7 @@
 # Xboard
 
+> **RHCloud1 备份版**：相比原项目改了哪些地址、换位置备份时要改哪些，见 [RHCLOUD-FORK.md](RHCLOUD-FORK.md)。
+
 <div align="center">
 
 [![Telegram](https://img.shields.io/badge/Telegram-Channel-blue)](https://t.me/XboardOfficial)
