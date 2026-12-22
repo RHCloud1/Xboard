@@ -13,6 +13,7 @@
 | Docker 镜像 | ghcr.io/cedar2025/xboard | ghcr.io/rhcloud1/xboard | `compose.sample.yaml`、`compose.host.sample.yaml`、`compose.1panel.sample.yaml`、`compose.split.sample.yaml` |
 | 后台“检查更新” | api.github.com/repos/cedar2025/xboard | api.github.com/repos/RHCloud1/Xboard | `app/Services/UpdateService.php` |
 | 机器节点一键安装脚本 | cedar2025/xboard-node | RHCloud1/Xboard-Node | `app/Http/Controllers/V2/Admin/Server/MachineController.php` |
+| 默认 sing-box 订阅模板的规则文件 | SagerNet/sing-geosite、sing-geoip | RHCloud1/RHCloud-V2BX 的 `rule-set` 分支 | `resources/rules/default.sing-box.json` |
 | 安装文档里的 clone 地址 | cedar2025/Xboard | RHCloud1/Xboard | `README.md`、`docs/en/installation/*.md` |
 
 **compose 分支**：`compose.yaml` 和几个 sample 的镜像改为 `ghcr.io/rhcloud1/xboard`。
